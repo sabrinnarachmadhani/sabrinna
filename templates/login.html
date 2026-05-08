@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Prediksi Hasil Tangkapan Ikan</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:20px;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)
+            ),
+            url("{{ url_for('static', filename='ikan.png') }}");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+
+        .login-box{
+            width:100%;
+            max-width:900px;
+
+            background:rgba(255,255,255,0.96);
+
+            border-radius:25px;
+
+            overflow:hidden;
+
+            display:flex;
+
+            box-shadow:
+            0 15px 40px rgba(0,0,0,0.35);
+
+            animation:fadeIn 0.8s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(25px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        /* KIRI */
+        .left-side{
+    width:45%;
+
+    background:
+    linear-gradient(
+        135deg,
+        #000000,
+        #1a1a1a
+    );
+
+    color:white;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+    text-align:center;
+}
+
+        /* KANAN */
+        .right-side{
+            width:55%;
+
+            padding:50px 45px;
+
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+        }
+
+        .right-side h3{
+            font-size:32px;
+            color:#0f172a;
+            margin-bottom:10px;
+        }
+
+        .subtitle{
+            color:#64748b;
+            margin-bottom:30px;
+            font-size:15px;
+        }
+
+        form{
+            display:flex;
+            flex-direction:column;
+            gap:20px;
+        }
+
+        .input-group{
+            display:flex;
+            flex-direction:column;
+        }
+
+        .input-group label{
+            margin-bottom:8px;
+            color:#1e293b;
+            font-weight:bold;
+            font-size:14px;
+        }
+
+        .input-group input{
+            padding:15px;
+
+            border:1px solid #cbd5e1;
+
+            border-radius:12px;
+
+            font-size:15px;
+
+            background:#f8fafc;
+
+            outline:none;
+
+            transition:0.3s;
+        }
+
+        .input-group input:focus{
+            border-color:#2563eb;
+
+            background:white;
+
+            box-shadow:
+            0 0 0 4px rgba(37,99,235,0.15);
+        }
+
+        button{
+            margin-top:10px;
+
+            padding:15px;
+
+            border:none;
+
+            border-radius:12px;
+
+            background:
+            linear-gradient(
+                135deg,
+                #2563eb,
+                #1d4ed8
+            );
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:0.3s;
+        }
+
+        button:hover{
+            transform:translateY(-2px);
+
+            box-shadow:
+            0 10px 20px rgba(37,99,235,0.35);
+        }
+
+        .footer{
+            margin-top:25px;
+            font-size:13px;
+            color:#64748b;
+            text-align:center;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:850px){
+
+            .login-box{
+                flex-direction:column;
+            }
+
+            .left-side,
+            .right-side{
+                width:100%;
+            }
+
+            .left-side{
+                padding:35px 25px;
+            }
+
+            .right-side{
+                padding:40px 30px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <!-- KIRI -->
+    <div class="left-side">
+
+        <img src="{{ url_for('static', filename='logo.png') }}"
+             class="logo"
+             alt="Logo">
+
+        <h2>Sistem Prediksi Hasil Tangkapan Ikan</h2>
+
+        <p>
+            Sistem berbasis web untuk membantu memprediksi
+            hasil tangkapan ikan nelayan secara cepat,
+            mudah, dan akurat.
+        </p>
+
+    </div>
+
+    <!-- KANAN -->
+    <div class="right-side">
+
+        <h3>Login</h3>
+
+        <p class="subtitle">
+            Silakan masuk ke akun Anda
+        </p>
+
+        <form method="POST" action="/">
+
+            <div class="input-group">
+                <label>Username</label>
+
+                <input type="text"
+                       name="username"
+                       placeholder="Masukkan Username"
+                       required>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+
+                <input type="password"
+                       name="password"
+                       placeholder="Masukkan Password"
+                       required>
+            </div>
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+        <div class="footer">
+            © 2026 Sistem Prediksi Nelayan
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

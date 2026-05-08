@@ -1,0 +1,286 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   BODY
+========================= */
+body{
+    background:
+    linear-gradient(
+        rgba(0,0,0,0.55),
+        rgba(0,0,0,0.55)
+    ),
+    url("/static/background.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    padding:20px;
+}
+
+/* =========================
+   CONTAINER
+========================= */
+.container{
+    width:100%;
+    max-width:520px;
+
+    background:rgba(255,255,255,0.96);
+
+    padding:35px;
+
+    border-radius:22px;
+
+    box-shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+
+    text-align:center;
+
+    backdrop-filter: blur(6px);
+}
+
+/* =========================
+   LOGO
+========================= */
+.logo{
+    width:95px;
+    display:block;
+    margin:0 auto 15px;
+}
+
+/* =========================
+   TITLE
+========================= */
+h2, h3{
+    color:#0f172a;
+    margin-bottom:10px;
+}
+
+h3{
+    font-size:30px;
+    font-weight:bold;
+}
+
+p{
+    color:#475569;
+    margin-bottom:25px;
+    font-size:15px;
+}
+
+/* =========================
+   FORM
+========================= */
+form{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+/* =========================
+   INPUT
+========================= */
+input,
+select{
+    width:100%;
+
+    padding:14px;
+
+    border:1px solid #cbd5e1;
+
+    border-radius:12px;
+
+    font-size:15px;
+
+    outline:none;
+
+    background:#f8fafc;
+
+    transition:0.3s;
+}
+
+input:focus,
+select:focus{
+    border-color:#2563eb;
+
+    background:white;
+
+    box-shadow:
+    0 0 0 4px rgba(37,99,235,0.15);
+}
+
+/* =========================
+   LABEL
+========================= */
+label{
+    text-align:left;
+    font-size:14px;
+    font-weight:bold;
+    color:#334155;
+    margin-bottom:-8px;
+}
+
+/* =========================
+   PERIODE BOX
+========================= */
+.periode-box{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.periode-item{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+button{
+    width:100%;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #1d4ed8
+    );
+
+    color:white;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    margin-top:10px;
+}
+
+button:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+    0 8px 18px rgba(37,99,235,0.35);
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+.nav{
+    margin-top:20px;
+}
+
+.nav a{
+    text-decoration:none;
+
+    color:white;
+
+    background:#2563eb;
+
+    padding:10px 16px;
+
+    border-radius:10px;
+
+    margin:0 5px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+}
+
+.nav a:hover{
+    background:#1d4ed8;
+}
+
+/* =========================
+   TABLE
+========================= */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+table th{
+    background:#2563eb;
+    color:white;
+    padding:12px;
+}
+
+table td{
+    padding:10px;
+    border-bottom:1px solid #e2e8f0;
+}
+
+table tr:hover{
+    background:#f1f5f9;
+}
+
+/* =========================
+   DOWNLOAD BUTTON
+========================= */
+.btn-download{
+    background:#22c55e;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.btn-download:hover{
+    background:#16a34a;
+}
+
+/* =========================
+   GRAFIK
+========================= */
+img.grafik{
+    width:100%;
+    margin-top:15px;
+    border-radius:12px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:600px){
+
+    .container{
+        padding:25px;
+    }
+
+    .periode-box{
+        grid-template-columns:1fr;
+    }
+
+    h3{
+        font-size:24px;
+    }
+
+}

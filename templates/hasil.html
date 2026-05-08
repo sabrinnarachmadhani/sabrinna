@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Prediksi</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+
+            display:flex;
+            justify-content:center;
+            align-items:center;
+
+            padding:20px;
+
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.6),
+                rgba(0,0,0,0.6)
+            ),
+            url("{{ url_for('static', filename='ikan.png') }}");
+
+            background-size:cover;
+            background-position:center;
+            background-repeat:no-repeat;
+        }
+
+        .container{
+            width:100%;
+            max-width:550px;
+
+            background:rgba(255,255,255,0.96);
+
+            border-radius:28px;
+
+            padding:40px;
+
+            text-align:center;
+
+            box-shadow:
+            0 15px 40px rgba(0,0,0,0.35);
+
+            backdrop-filter: blur(10px);
+
+            animation:fadeIn 0.7s ease;
+        }
+
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(25px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+        }
+
+        .logo{
+            width:95px;
+            margin-bottom:20px;
+        }
+
+        h3{
+            font-size:34px;
+            color:#0f172a;
+            margin-bottom:25px;
+        }
+
+        /* BOX HASIL */
+        .hasil-box{
+
+            background:
+            linear-gradient(
+                135deg,
+                #0f172a,
+                #1e40af
+            );
+
+            border-radius:25px;
+
+            padding:35px 25px;
+
+            margin-bottom:30px;
+
+            color:white;
+
+            position:relative;
+
+            overflow:hidden;
+        }
+
+        .hasil-box::before{
+            content:"";
+
+            position:absolute;
+
+            width:220px;
+            height:220px;
+
+            background:rgba(255,255,255,0.08);
+
+            border-radius:50%;
+
+            top:-80px;
+            right:-80px;
+        }
+
+        .hasil-title{
+            font-size:18px;
+            opacity:0.9;
+            margin-bottom:18px;
+            position:relative;
+        }
+
+        .hasil-kg{
+            font-size:62px;
+            font-weight:bold;
+
+            margin-bottom:12px;
+
+            text-shadow:
+            0 5px 15px rgba(0,0,0,0.3);
+
+            position:relative;
+        }
+
+        .hasil-kg span{
+            font-size:28px;
+            font-weight:normal;
+        }
+
+        .kategori{
+            display:inline-block;
+
+            padding:10px 22px;
+
+            border-radius:50px;
+
+            background:rgba(255,255,255,0.15);
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            backdrop-filter: blur(5px);
+
+            position:relative;
+        }
+
+        /* BUTTON */
+        .nav{
+            display:flex;
+            gap:15px;
+            justify-content:center;
+            flex-wrap:wrap;
+        }
+
+        .nav a{
+            text-decoration:none;
+
+            padding:14px 24px;
+
+            border-radius:12px;
+
+            font-weight:bold;
+
+            transition:0.3s;
+        }
+
+        .btn-prediksi{
+            background:#2563eb;
+            color:white;
+        }
+
+        .btn-prediksi:hover{
+            background:#1d4ed8;
+            transform:translateY(-2px);
+        }
+
+        .btn-home{
+            background:#e2e8f0;
+            color:#0f172a;
+        }
+
+        .btn-home:hover{
+            background:#cbd5e1;
+            transform:translateY(-2px);
+        }
+
+        @media(max-width:600px){
+
+            .container{
+                padding:30px 22px;
+            }
+
+            .hasil-kg{
+                font-size:48px;
+            }
+
+            h3{
+                font-size:28px;
+            }
+
+            .nav{
+                flex-direction:column;
+            }
+
+            .nav a{
+                width:100%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <img src="{{ url_for('static', filename='logo.png') }}"
+         class="logo"
+         alt="Logo">
+
+    <h3>Hasil Prediksi</h3>
+
+    <!-- BOX HASIL -->
+    <div class="hasil-box">
+
+        <div class="hasil-title">
+            Total Prediksi Tangkapan Ikan
+        </div>
+
+        <div class="hasil-kg">
+            {{ hasil }}
+            <span>Kg</span>
+        </div>
+
+        <div class="kategori">
+            Kategori : {{ kategori }}
+        </div>
+
+    </div>
+
+    <!-- NAVIGASI -->
+    <div class="nav">
+
+        <a href="/prediksi" class="btn-prediksi">
+            Prediksi Lagi
+        </a>
+
+        <a href="/index" class="btn-home">
+            Beranda
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

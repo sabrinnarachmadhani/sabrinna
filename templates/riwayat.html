@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Riwayat Prediksi</title>
+
+    <!-- CSS static Flask -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+     <style>
+
+        /* Background gambar */
+        body{
+            background:
+            linear-gradient(
+                rgba(0,0,0,0.5),
+                rgba(0,0,0,0.5)
+            ),
+            url("{{ url_for('static', filename='ikan.png') }}");
+
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="Logo">
+    <h3>Riwayat Prediksi</h3>
+    <a href="/download_csv" class="btn-download">
+               Download CSV
+           </a>
+
+   <table>
+    <tr>
+        <th>Waktu</th>
+        <th>Hasil (kg)</th>
+        <th>Kategori</th>
+    </tr>
+
+    {% for row in data.itertuples() %}
+    <tr>
+        <td>{{ row.waktu }}</td>
+        <td>{{ row.hasil_prediksi_kg }}</td>
+        <td>{{ row.kategori }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+    <div class="nav">
+        <a href="/index">Kembali</a>
+    </div>
+</div>
+
+</body>
+</html>
